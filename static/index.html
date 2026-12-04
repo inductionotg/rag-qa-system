@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAG Q&amp;A Assistant</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Sidebar -->
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-icon">R</div>
+        <div>
+          <h1>RAG Q&amp;A</h1>
+          <p class="subtitle">Document Intelligence</p>
+        </div>
+      </div>
+
+      <!-- Status Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>System Status</h2>
+          <button id="refreshStatusBtn" class="icon-btn" title="Refresh status">&#x21bb;</button>
+        </div>
+        <div class="status-row">
+          <span class="status-dot" id="statusDot"></span>
+          <span id="statusText">Checking connection...</span>
+        </div>
+        <div class="meta-grid" id="collectionMeta">
+          <div class="meta-item">
+            <span class="meta-label">Collection</span>
+            <span class="meta-value" id="collectionName">—</span>
+          </div>
+          <div class="meta-item">
+            <span class="meta-label">Indexed Chunks</span>
+            <span class="meta-value" id="docCount">—</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Upload Card -->
+      <section class="card">
+        <div class="card-header">
+          <h2>Upload Documents</h2>
+        </div>
+        <div class="dropzone" id="dropzone">
+          <input type="file" id="fileInput" accept=".pdf,.txt,.csv" hidden />
+          <p class="dropzone-title">Drop PDF, TXT, or CSV here</p>
+          <p class="dropzone-sub">or <span class="link-text">browse files</span></p>
+        </div>
+        <div id="uploadStatus" class="upload-status hidden"></div>
+      </section>
+
+      <!-- Actions -->
+      <section class="card actions-card">
+        <button id="clearCollectionBtn" class="btn btn-danger-outline">Clear Vector Store</button>
+        <a href="/docs" target="_blank" rel="noopener" class="btn btn-secondary">Open API Docs (/docs)</a>
+      </section>
+    </aside>
+
+    <!-- Main Chat Area -->
+    <main class="chat-area">
+      <header class="chat-header">
+        <div>
+          <h2>Ask your documents</h2>
+          <p class="muted">Upload files in the sidebar, then ask questions grounded in their content.</p>
+        </div>
+        <div class="toggles">
+          <label class="toggle">
+            <input type="checkbox" id="includeSources" checked />
+            <span>Sources</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="enableEval" />
+            <span>RAGAS Eval</span>
+          </label>
+          <label class="toggle">
+            <input type="checkbox" id="enableStream" />
+            <span>Stream</span>
+          </label>
+        </div>
+      </header>
+
+      <div class="messages" id="messages">
+        <div class="empty-state" id="emptyState">
+          <div class="empty-icon">&#128218;</div>
+          <h3>Ready to answer questions</h3>
+          <p>Upload a PDF, TXT, or CSV document on the left, then ask anything about it below.</p>
+        </div>
+      </div>
+
+      <form class="composer" id="queryForm">
+        <textarea
+          id="questionInput"
+          rows="1"
+          placeholder="Ask a question about your documents..."
+          maxlength="1000"
+          required
+        ></textarea>
+        <button type="submit" id="sendBtn" class="btn btn-primary">Send</button>
+      </form>
+    </main>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>
