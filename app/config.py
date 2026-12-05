@@ -32,7 +32,7 @@ class Settings(BaseSettings):
     # Model Configuration
     embedding_model: str = "text-embedding-3-small"
     llm_model: str = "gpt-6.1-terra"
-    llm_temperature: float = 0.0
+    llm_temperature: float = 1.0
 
     # Retrieval Settings
     retrieval_k: int = 4
